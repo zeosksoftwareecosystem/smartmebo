@@ -11,6 +11,33 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches && window===parent){
+  const cover=document.createElement('div'),frame=document.createElement('iframe'),skip=document.createElement('button');
+  cover.id='opening';
+  cover.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#f6f1ea;transition:opacity .32s';
+  frame.src='intro-animasiyalar.html?opening';
+  frame.style.cssText='display:block;width:100%;height:100%;border:none;pointer-events:none';
+  frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');
+  skip.textContent='Keç →';
+  skip.style.cssText='position:absolute;bottom:max(24px,env(safe-area-inset-bottom));right:5%;border:0;border-radius:32px;padding:13px 23px;color:white;background:#071e34;cursor:pointer;font:600 15px Arial';
+  let done=false;
+  function closeIntro(){
+    if(done)return;
+    done=true;clearTimeout(limit);
+    removeEventListener('message',receive);
+    removeEventListener('keydown',key);
+    cover.style.opacity=0;cover.style.pointerEvents='none';
+    setTimeout(()=>cover.remove(),340);
+  }
+  function receive(e){if(e.source===frame.contentWindow&&e.data==='smartmebo:done')closeIntro()}
+  function key(e){if(['Escape','Tab'].includes(e.key))closeIntro()}
+  const limit=setTimeout(closeIntro,5500);
+  skip.onclick=closeIntro;
+  addEventListener('message',receive);addEventListener('keydown',key);
+  cover.append(frame,skip);document.body.append(cover);
+}
+</script>
 
 <header id="bar">
   <strong>SMART<i>MEBO</i> · konsept</strong>
