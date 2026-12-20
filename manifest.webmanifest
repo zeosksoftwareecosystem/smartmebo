@@ -1,0 +1,23 @@
+{
+  "name": "SMARTMEBO",
+  "short_name": "SMARTMEBO",
+  "lang": "az",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1ea",
+  "theme_color": "#071e34",
+  "icons": [
+    {
+      "src": "img/smartmebo-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/smartmebo-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
