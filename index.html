@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071e34">
+<title>SMARTMEBO • Ağıllı mebel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="bar">
+  <strong>SMART<i>MEBO</i> · konsept</strong>
+  <nav id="tabs" aria-label="Dizayn konseptləri"></nav>
+  
+</header>
+
+<!-- ================= 1 ================= -->
+<main class="d" id="d1">
+  <div class="wrap">
+    <div class="nav">
+      <a class="logo" href="#"><img data-img="icon" alt="">SMART<i>MEBO</i></a>
+      <ul><li><a href="#room">Otaqlar</a></li><li><a href="#cfg">Fərdi sifariş</a></li><li><a href="#how">Necə işləyir?</a></li></ul>
+      <a class="btn nv" href="#cfg">Sifariş</a>
+    </div>
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Ağıllı transformasiya mebelləri</span>
+        <h1 id="hTitle">Dolabın içində <em>bir ofis.</em></h1>
+        <p class="lead" id="hLead">İş masasını açın, günün sonunda isə hər şeyi iki qapının arxasında gizlədin. Az yer, çox imkan.</p>
+        <div class="cta">
+          <button class="btn or" id="baBtn">Dolabı aç →</button>
+          <a class="btn ln" href="#room">Otaqlara bax</a>
+        </div>
+        <div class="chips"><span>✓ Ölçüyə görə</span><span>✓ Yerli ustalar</span><span>✓ Sifarişlə istehsal</span></div>
+      </div>
+      <div>
+        <div class="hbox" id="hbox">
+          <img class="single" id="hBg" alt="">
+          <img class="single" id="hSingle" alt="">
+          <div class="ba" id="ba" style="--p:50%">
+            <img data-img="p1" alt="Bağlı dolab">
+            <img class="top" data-img="p2" alt="Açıq dolab-ofis">
+            <span class="tag t1">Bağlı</span><span class="tag t2">Açıq</span>
+            <div class="line"></div><div class="knob">⇆</div>
+            <input type="range" min="0" max="100" value="50" aria-label="Əvvəl və sonra">
+          </div>
+          <button class="arw l" id="hPrev" aria-label="Əvvəlki mebel">‹</button>
+          <button class="arw r" id="hNext" aria-label="Növbəti mebel">›</button>
+          <span class="cnt" id="hCnt"></span>
+        </div>
+        <div class="hthumbs" id="hThumbs"></div>
+      </div>
+    </section>
+  </div>
+  <div class="strip"><div class="wrap"><ul>
+    <li>Az yer<small>kompakt həll</small></li><li>Çox funksiya<small>bir mebel — bir neçə iş</small></li><li>Sifarişlə<small>otağınızın ölçüsünə görə</small></li><li>Yerli usta<small>sadə material, dəqiq mexanizm</small></li></ul></div></div>
+  <section class="room" id="room">
+    <div class="wrap head">
+      <span class="eyebrow" style="color:#ffb06a">İnteraktiv otaq</span>
+      <h2>Otağa baxın, mebeli tapın.</h2>
+    </div>
+    <div class="stage">
+      <div class="scene" id="scene">
+        <img id="sceneImg" alt="">
+        <div class="pop" id="pop"></div>
+        <div class="hint">＋ işarələrə toxunun</div>
+      </div>
+      <aside class="panel">
+        <div class="rooms" id="rooms"></div>
+        <div class="info" id="info"></div>
+        <div class="list" id="list"></div>
+      </aside>
+    </div>
+  </section>
+  <section class="cfgsec" id="cfg"><div class="wrap">
+    <span class="eyebrow">Fərdi sifariş</span>
+    <h2>Modeli seçin, tonu və ölçünü qurun</h2>
+    <div class="cfg">
+      <div class="view">
+        <div class="photo"><img id="cImg" alt=""><span class="badge" id="cBadge"></span></div>
+        <div class="models" id="cModels"></div>
+      </div>
+      <div class="ctl">
+        <h3 class="ttl" id="cTitle"></h3>
+        <p class="desc" id="cDesc"></p>
+        <div class="grp"><h4><span id="cToneLbl">Ağac tonu</span> <span id="cToneName"></span></h4><div class="sw" id="cSw"></div></div>
+        <div class="grp"><h4>Ölçülər (sm)</h4>
+          <div class="rg"><span>En</span><input type="range" id="rW"><output id="oW"></output></div>
+          <div class="rg"><span>Dərinlik</span><input type="range" id="rD"><output id="oD"></output></div>
+          <div class="rg"><span>Hündürlük</span><input type="range" id="rH"><output id="oH"></output></div>
+        </div>
+        <div class="sum">
+          <dl><dt>Model</dt><dd id="sM"></dd><dt>Ton</dt><dd id="sT"></dd><dt>Ölçü</dt><dd id="sS"></dd><dt>Qiymət</dt><dd>Ustanın hesablamasından sonra</dd></dl>
+          <textarea id="sMsg" readonly aria-label="Sorğu mətni"></textarea>
+          <button class="btn or" id="sCopy" style="width:100%;justify-content:center">Sorğu mətnini kopyala</button>
+          <small>İlkin maket: ton yalnız mebelin üzərində göstərilir, rəng təxminidir (real material nümunəsi deyil). Ölçülər istehsaldan əvvəl usta ilə dəqiqləşdirilir.</small>
+        </div>
+      </div>
+    </div>
+  </div></section>
+  <section class="sec" id="how" style="padding-top:84px"><div class="wrap">
+    <span class="eyebrow">Necə işləyir?</span>
+    <h2>Üç addımda sizin ölçünüzə</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Modeli seçin</h3><p>Otağınıza uyğun transformasiya mebelini seçin.</p></div>
+      <div class="step"><b>2</b><h3>Ölçünü yazın</h3><p>Ölçü, material və ağac tonunu sifarişdə dəqiqləşdiririk.</p></div>
+      <div class="step"><b>3</b><h3>Usta hazırlayır</h3><p>Mebel yerli ustanın emalatxanasında sifarişlə hazırlanır.</p></div>
+    </div>
+  </div></section>
+  <div class="wrap"><div class="cta2">
+    <div><h2>Ölçüyə görə sifariş et</h2><p>Otağınızı təsvir edin, sizə uyğun həlli təklif edək.</p></div>
+    <div style="text-align:right"><a class="btn or" href="#cfg">Sifariş sorğusu göndər →</a></div>
+  </div></div>
+  <div class="wrap"><div class="foot"><span>© 2026 SMARTMEBO</span><span>Az yer, çox imkan.</span></div></div>
+</main>
+
+<div id="modal" role="dialog" aria-modal="true"><div class="box"><img id="mImg" alt=""><div class="tx"><button class="x" id="mX" aria-label="Bağla">×</button><small id="mRoom"></small><h3 id="mT"></h3><p id="mD"></p><p style="font-size:13px">Ölçü, material və ton sifarişdə dəqiqləşdirilir.</p><button class="btn or" id="mGo">Fərdi sifariş et →</button></div></div></div>
+<div class="note" id="note"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
