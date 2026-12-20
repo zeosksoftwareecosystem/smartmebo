@@ -34,7 +34,7 @@ $$('[data-bg]').forEach(e=>e.style.backgroundImage='url('+IMG[e.dataset.bg]+')')
 const tabs=$('#tabs');
 NAMES.forEach((n,i)=>{const b=document.createElement('button');b.innerHTML='<b>0'+(i+1)+'</b>'+n;b.onclick=()=>go(i);tabs.append(b)});
 let cur=0;
-function go(i){cur=(i+NAMES.length)%NAMES.length;$$('.d').forEach((d,k)=>d.classList.toggle('on',k===cur));$$('#tabs button').forEach((b,k)=>b.classList.toggle('on',k===cur));$('#note').innerHTML=NOTES[cur];scrollTo(0,0);history.replaceState(null,'','#'+(cur+1));$('#tabs .on').scrollIntoView({inline:'center',block:'nearest'})}
+function go(i){cur=(i+NAMES.length)%NAMES.length;$$('.d').forEach((d,k)=>d.classList.toggle('on',k===cur));$$('#tabs button').forEach((b,k)=>b.classList.toggle('on',k===cur));$('#note').innerHTML=NOTES[cur];scrollTo(0,0);if(cur || location.hash==='#1') history.replaceState(null,'',cur ? '#'+(cur+1) : location.pathname+location.search);$('#tabs .on').scrollIntoView({inline:'center',block:'nearest'})}
 
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 $$('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
