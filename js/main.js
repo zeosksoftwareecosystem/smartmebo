@@ -36,33 +36,74 @@ NAMES.forEach((n,i)=>{const b=document.createElement('button');b.innerHTML='<b>0
 let cur=0;
 function go(i){cur=(i+NAMES.length)%NAMES.length;$$('.d').forEach((d,k)=>d.classList.toggle('on',k===cur));$$('#tabs button').forEach((b,k)=>b.classList.toggle('on',k===cur));$('#note').innerHTML=NOTES[cur];scrollTo(0,0);if(cur || location.hash==='#1') history.replaceState(null,'',cur ? '#'+(cur+1) : location.pathname+location.search);$('#tabs .on').scrollIntoView({inline:'center',block:'nearest'})}
 
-addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(!$('.hero').contains(e.target))return;if(e.key==='ArrowRight')$('#hNext').click();if(e.key==='ArrowLeft')$('#hPrev').click()});
 $$('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 
-/* hero karusel */
+/* Video vitrin */
 (()=>{
- const H=[
-  {n:'Dolab-ofis',th:'p2',ba:1,t:'Dolabın içində <em>bir ofis.</em>',d:'İş masasını açın, günün sonunda isə hər şeyi iki qapının arxasında gizlədin. Az yer, çox imkan.',cfg:1},
-  {n:'Divar masası',th:'p5',img:'p5',t:'Divardan çıxan <em>süfrə.</em>',d:'Qapalı halda dekor lövhəsi, açıq halda yemək masası. Kiçik mətbəx üçün.',cfg:2},
-  {n:'Dəhliz dolabı',th:'p6',img:'p6',t:'Bir dolab, <em>üç iş.</em>',d:'360° fırlanır: bir tərəfdə güzgü, digər tərəfdə ayaqqabı rəfi və asılqan.',cfg:0},
-  {n:'5-i 1-də puf',th:'pouf',img:'pouf',ct:1,t:'Bir puf, <em>beş yer.</em>',d:'İç-içə yığılmış oturacaqlar qonaq gələndə beş ayrı yerə çevrilir.',cfg:3},
-  {n:'Jurnal masası',th:'p3',img:'p3',t:'Masanın içində <em>gizli yer.</em>',d:'Üstlük qalxır, altında gizli saxlama bölməsi açılır.',cfg:4}
- ];
- const ba=$('#ba'),r=ba.querySelector('input'),box=$('#hbox'),sg=$('#hSingle'),bg=$('#hBg'),btn=$('#baBtn'),th=$('#hThumbs');
- let i=0,open=false;
- r.oninput=()=>ba.style.setProperty('--p',r.value+'%');
- H.forEach((h,k)=>{const b=document.createElement('button');b.innerHTML='<img src="'+IMG[h.th]+'" alt=""><span>'+h.n+'</span>';b.onclick=()=>show(k);th.append(b)});
- function anim(to){let v=+r.value;const step=()=>{v+=(to-v)*.18;if(Math.abs(to-v)<.5)v=to;r.value=v;r.oninput();if(v!==to)requestAnimationFrame(step)};step()}
- function label(){btn.textContent=H[i].ba?(open?'Dolabı bağla →':'Dolabı aç →'):'Bu modeli qur →'}
- function show(k){i=(k+H.length)%H.length;const h=H[i];
-  $('#hTitle').innerHTML=h.t;$('#hLead').textContent=h.d;
-  $('#hCnt').textContent=(i+1)+' / '+H.length;
-  $$('#hThumbs button').forEach((b,j)=>b.classList.toggle('on',j===i));
-  if(h.ba){box.classList.remove('one','blur');open=false;r.value=50;r.oninput()}
-  else{sg.classList.toggle('ct',!!h.ct);box.classList.toggle('blur',!!h.ct);sg.src=IMG[h.img];if(h.ct)bg.src=IMG[h.img];box.classList.add('one')}
-  label()}
- btn.onclick=()=>{const h=H[i];if(h.ba){open=!open;anim(open?0:100);label()}else{cfgModel(h.cfg);document.getElementById('cfg').scrollIntoView({behavior:'smooth'})}};
- $('#hPrev').onclick=()=>show(i-1);$('#hNext').onclick=()=>show(i+1);
+ const models=[
+  ['Dolab-ofis','p2',1,'İş masasını açın, günün sonunda hər şeyi iki qapının arxasında gizlədin.'],
+  ['Divar masası','p5',2,'Süfrəni açın, yeməkdən sonra masanı yenidən divara qatlayın.'],
+  ['Dəhliz dolabı','p6',0,'Dolabı fırladın, güzgü, ayaqqabı rəfi və asılqan arasında seçim edin.'],
+  ['5-i 1-də puf','pouf',3,'Qonaq gələndə bir pufu beş ayrı oturacağa çevirin.'],
+  ['Jurnal masası','p3',4,'Masanın üstünü qaldırın, əşyalarınızı altındakı bölməyə yığın.']
+ ].map(([name,key,cfg,description])=>({name,image:IMG[key],cfg,description}));
+ const film=$('.featureFilm video'),toggle=$('#filmToggle'),rail=$('#hThumbs'),sides=$$('.sideFilm');
+ let index=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,visible=false;
+ const updatePlay=()=>{
+   const play=!paused && visible && !document.hidden && !$('#opening');
+   if(play)film.play().catch(err=>{if(err.name==='NotAllowedError'){paused=true;updatePlay()}});
+   else film.pause();
+   toggle.textContent=paused?'▶':'Ⅱ';
+   toggle.setAttribute('aria-label',paused?'Videonu oynat':'Videonu dayandır');
+ };
+ const count=models.length;
+ models.forEach((m,k)=>{
+   const btn=document.createElement('button');
+   btn.innerHTML='<img src="'+m.image+'" alt=""><span>'+m.name+'</span>';
+   btn.onclick=()=>show(k);rail.append(btn);
+   const p=document.createElement('p');p.textContent=m.description;$('#descriptions').append(p);
+ });
+ function show(k){
+   index=(k+count)%count;
+   const m=models[index];
+   $('#hCnt').textContent='0'+(index+1)+' / 0'+count;
+   $('#filmName').textContent=m.name;
+   $$('#descriptions p').forEach((p,j)=>p.style.visibility=j===index?'visible':'hidden');
+   sides.forEach((b,j)=>{
+     const next=(index+(j?1:-1)+count)%count,item=models[next];
+     b.innerHTML='<img src="'+item.image+'" alt=""><span aria-hidden="true">▶</span><strong>'+item.name+'</strong>';
+     b.onclick=()=>show(next);
+   });
+   [...rail.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
+   const active=rail.children[index];
+   rail.scrollLeft=active.offsetLeft-(rail.clientWidth-active.offsetWidth)/2;
+   film.poster=m.image;film.src=m.image.replace('img/','video/').replace('.webp','.mp4');
+   film.setAttribute('aria-label',m.name);
+   $('.filmControls progress').value=0;
+   $('#filmTime').textContent='0:08';
+   updatePlay();
+ }
+ film.ontimeupdate=()=>{
+   if(!film.duration)return;
+   $('.filmControls progress').value=film.currentTime/film.duration;
+   $('#filmTime').textContent='0:'+String(Math.ceil(film.duration-film.currentTime)).padStart(2,'0');
+ };
+ film.onended=()=>show(index+1);
+ toggle.onclick=()=>{paused=!paused;updatePlay()};
+ $('#viewModel').onclick=()=>{cfgModel(models[index].cfg);$('#cfg').scrollIntoView()};
+ $('#hPrev').onclick=()=>show(index-1);
+ $('#hNext').onclick=()=>show(index+1);
+ let x,y;
+ const reels=$('.reels');
+ reels.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
+ reels.ontouchend=e=>{const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-y))show(index+(dx<0?1:-1))};
+ document.addEventListener('visibilitychange',updatePlay);
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;updatePlay()},{threshold:0}).observe(film);
+ if($('#opening')){
+   const observer=new MutationObserver(()=>{if(!$('#opening')){observer.disconnect();updatePlay()}});
+   observer.observe(document.body,{childList:true});
+ }
  show(0);
 })();
 

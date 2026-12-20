@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=video1">
 </head>
 <body>
 <script>
@@ -53,34 +53,33 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && window===parent){
       <ul><li><a href="#room">Otaqlar</a></li><li><a href="#cfg">Fərdi sifariş</a></li><li><a href="#how">Necə işləyir?</a></li></ul>
       <a class="btn nv" href="#cfg">Sifariş</a>
     </div>
-    <section class="hero">
-      <div>
-        <span class="eyebrow">Ağıllı transformasiya mebelləri</span>
-        <h1 id="hTitle">Dolabın içində <em>bir ofis.</em></h1>
-        <p class="lead" id="hLead">İş masasını açın, günün sonunda isə hər şeyi iki qapının arxasında gizlədin. Az yer, çox imkan.</p>
-        <div class="cta">
-          <button class="btn or" id="baBtn">Dolabı aç →</button>
-          <a class="btn ln" href="#room">Otaqlara bax</a>
-        </div>
-        <div class="chips"><span>✓ Ölçüyə görə</span><span>✓ Yerli ustalar</span><span>✓ Sifarişlə istehsal</span></div>
-      </div>
-      <div>
-        <div class="hbox" id="hbox">
-          <img class="single" id="hBg" alt="">
-          <img class="single" id="hSingle" alt="">
-          <div class="ba" id="ba" style="--p:50%">
-            <img data-img="p1" alt="Bağlı dolab">
-            <img class="top" data-img="p2" alt="Açıq dolab-ofis">
-            <span class="tag t1">Bağlı</span><span class="tag t2">Açıq</span>
-            <div class="line"></div><div class="knob">⇆</div>
-            <input type="range" min="0" max="100" value="50" aria-label="Əvvəl və sonra">
+    <section class="hero" aria-label="Məhsul videoları">
+      <div class="pitch">
+        <h1>Az yer, <br>çox imkan.</h1>
+        <div id="descriptions"></div>
+        <div class="heroActions">
+          <button class="btn or" id="viewModel">Məhsula bax →</button>
+          <div class="slideNav">
+            <button id="hPrev" aria-label="Əvvəlki model">←</button>
+            <button id="hNext" aria-label="Növbəti model">→</button>
+            <span id="hCnt"></span>
           </div>
-          <button class="arw l" id="hPrev" aria-label="Əvvəlki mebel">‹</button>
-          <button class="arw r" id="hNext" aria-label="Növbəti mebel">›</button>
-          <span class="cnt" id="hCnt"></span>
         </div>
-        <div class="hthumbs" id="hThumbs"></div>
       </div>
+      <div class="reels">
+        <button class="sideFilm"></button>
+        <div class="featureFilm">
+          <video muted playsinline preload="metadata"></video>
+          <strong id="filmName"></strong>
+          <div class="filmControls">
+            <button id="filmToggle"></button>
+            <progress value="0" max="1" aria-label="Video müddəti"></progress>
+            <span id="filmTime"></span>
+          </div>
+        </div>
+        <button class="sideFilm"></button>
+      </div>
+      <div id="hThumbs" aria-label="Model seç"></div>
     </section>
   </div>
   <div class="strip"><div class="wrap"><ul>
@@ -148,6 +147,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && window===parent){
 <div id="modal" role="dialog" aria-modal="true"><div class="box"><img id="mImg" alt=""><div class="tx"><button class="x" id="mX" aria-label="Bağla">×</button><small id="mRoom"></small><h3 id="mT"></h3><p id="mD"></p><p style="font-size:13px">Ölçü, material və ton sifarişdə dəqiqləşdirilir.</p><button class="btn or" id="mGo">Fərdi sifariş et →</button></div></div></div>
 <div class="note" id="note"></div>
 
-<script src="js/main.js"></script>
+<script src="js/main.js?v=video1"></script>
 </body>
 </html>
