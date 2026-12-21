@@ -89,7 +89,12 @@ $$('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
  };
  film.onended=()=>show(index+1);
  toggle.onclick=()=>{paused=!paused;updatePlay()};
- $('#viewModel').onclick=()=>{cfgModel(models[index].cfg);$('#cfg').scrollIntoView()};
+ function openOrder(){
+   cfgModel(models[index].cfg);
+   $('#cfg').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ }
+ $('#viewModel').onclick=openOrder;
+ $('#createOrder').onclick=openOrder;
  $('#hPrev').onclick=()=>show(index-1);
  $('#hNext').onclick=()=>show(index+1);
  let x,y;

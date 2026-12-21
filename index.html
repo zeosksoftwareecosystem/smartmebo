@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=roomless">
+<link rel="stylesheet" href="css/style.css?v=order1">
 </head>
 <body>
 <style>html:has(#opening){overflow:hidden}</style>
@@ -83,6 +83,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && window===parent){
         <button class="sideFilm"></button>
         <div class="featureFilm">
           <video muted playsinline preload="metadata"></video>
+          <button type="button" class="btn or" id="createOrder" aria-controls="cfg">Sifariş yarat</button>
           <strong id="filmName"></strong>
           <div class="filmControls">
             <button id="filmToggle"></button>
@@ -139,6 +140,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && window===parent){
 
 <div class="note" id="note"></div>
 
-<script src="js/main.js?v=roomless"></script>
+<script src="js/main.js?v=order1"></script>
 </body>
 </html>
