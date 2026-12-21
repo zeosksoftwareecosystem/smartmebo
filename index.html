@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=install1">
+<link rel="stylesheet" href="css/style.css?v=roomless">
 </head>
 <body>
 <style>html:has(#opening){overflow:hidden}</style>
@@ -63,7 +63,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && window===parent){
   <div class="wrap">
     <div class="nav">
       <a class="logo" href="#"><img data-img="icon" alt="">SMART<i>MEBO</i></a>
-      <ul><li><a href="#room">Otaqlar</a></li><li><a href="#cfg">Fərdi sifariş</a></li><li><a href="#how">Necə işləyir?</a></li></ul>
+      <ul><li><a href="#cfg">Fərdi sifariş</a></li><li><a href="#how">Necə işləyir?</a></li></ul>
       <a class="btn nv" href="#cfg">Sifariş</a>
     </div>
     <section class="hero" aria-label="Məhsul videoları">
@@ -95,26 +95,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && window===parent){
       <div id="hThumbs" aria-label="Model seç"></div>
     </section>
   </div>
-  <div class="strip"><div class="wrap"><ul>
-    <li>Az yer<small>kompakt həll</small></li><li>Çox funksiya<small>bir mebel — bir neçə iş</small></li><li>Sifarişlə<small>otağınızın ölçüsünə görə</small></li><li>Yerli usta<small>sadə material, dəqiq mexanizm</small></li></ul></div></div>
-  <section class="room" id="room">
-    <div class="wrap head">
-      <span class="eyebrow" style="color:#ffb06a">İnteraktiv otaq</span>
-      <h2>Otağa baxın, mebeli tapın.</h2>
-    </div>
-    <div class="stage">
-      <div class="scene" id="scene">
-        <img id="sceneImg" alt="">
-        <div class="pop" id="pop"></div>
-        <div class="hint">＋ işarələrə toxunun</div>
-      </div>
-      <aside class="panel">
-        <div class="rooms" id="rooms"></div>
-        <div class="info" id="info"></div>
-        <div class="list" id="list"></div>
-      </aside>
-    </div>
-  </section>
   <section class="cfgsec" id="cfg"><div class="wrap">
     <span class="eyebrow">Fərdi sifariş</span>
     <h2>Modeli seçin, tonu və ölçünü qurun</h2>
@@ -157,9 +137,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && window===parent){
   <div class="wrap"><div class="foot"><span>© 2026 SMARTMEBO</span><span>Az yer, çox imkan.</span></div></div>
 </main>
 
-<div id="modal" role="dialog" aria-modal="true"><div class="box"><img id="mImg" alt=""><div class="tx"><button class="x" id="mX" aria-label="Bağla">×</button><small id="mRoom"></small><h3 id="mT"></h3><p id="mD"></p><p style="font-size:13px">Ölçü, material və ton sifarişdə dəqiqləşdirilir.</p><button class="btn or" id="mGo">Fərdi sifariş et →</button></div></div></div>
 <div class="note" id="note"></div>
 
-<script src="js/main.js?v=video1"></script>
+<script src="js/main.js?v=roomless"></script>
 </body>
 </html>
