@@ -16,12 +16,13 @@
 <link rel="stylesheet" href="css/style.css?v=install1">
 </head>
 <body>
+<style>html:has(#opening){overflow:hidden}</style>
 <script>
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches && window===parent){
   const cover=document.createElement('div'),frame=document.createElement('iframe'),skip=document.createElement('button');
   cover.id='opening';
   cover.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#f6f1ea;transition:opacity .32s';
-  frame.src='intro-animasiyalar.html?opening';
+  frame.src='intro-animasiyalar.html?opening&v=full1';
   frame.style.cssText='display:block;width:100%;height:100%;border:none;pointer-events:none';
   frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');
   skip.textContent='Keç →';
