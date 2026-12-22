@@ -136,9 +136,9 @@ let cfgModel=()=>{};
   q('cToneName').textContent=t.n;$$('#cSw button').forEach((b,k)=>b.classList.toggle('on',k===ti));
   q('cImg').src=ti?IMG['v_'+m.i+'_'+ti]:IMG[m.i];
   q('sM').textContent=m.n;q('sT').textContent=t.n;const s=rg.W.value+' × '+rg.D.value+' × '+rg.H.value+' sm';q('sS').textContent=s;
-  q('sMsg').value='Salam! SMARTMEBO — "'+m.n+'" modeli ilə maraqlanıram.\n'+(m.fabric?'Parça tonu: ':'Ağac tonu: ')+t.n+'\nÖlçü (en × dərinlik × hündürlük): '+s+'\nQiymət və hazırlanma müddəti barədə məlumat verə bilərsiniz?'}
+  q('sMsg').value='Salam! SMARTMEBO — "'+m.n+'" modeli ilə maraqlanıram.\n'+(m.fabric?'Parça tonu: ':'Ağac tonu: ')+t.n+'\nÖlçü (en × dərinlik × hündürlük): '+s+'\nQiymət və hazırlanma müddəti barədə məlumat verə bilərsiniz?';
+  q('sWa').href='https://wa.me/994773190092?text='+encodeURIComponent(q('sMsg').value)}
  Object.values(rg).forEach(r=>r.oninput=upd);
- q('sCopy').onclick=async function(){try{await navigator.clipboard.writeText(q('sMsg').value)}catch(e){q('sMsg').select();document.execCommand('copy')}const o=this.textContent;this.textContent='Kopyalandı ✓';setTimeout(()=>this.textContent=o,1600)};
  model(0);
 })();
 
